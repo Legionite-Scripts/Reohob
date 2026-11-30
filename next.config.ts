@@ -11,7 +11,7 @@ const oldUrlRedirects: { source: string; destination: string }[] = [
   { source: "/batteries", destination: "/products-and-services#power-systems" },
   { source: "/charging-station", destination: "/products-and-services#ev-charging" },
   { source: "/security-systems", destination: "/products-and-services#security-screening" },
-  { source: "/payment-plan", destination: "/products-and-services#financing" },
+  { source: "/payment-plan", destination: "/products-and-services" },
   { source: "/training-program", destination: "/training" },
   { source: "/reohob-initiative", destination: "/partnership#initiative" },
   { source: "/about", destination: "/management" },

@@ -225,6 +225,11 @@
     font-size: clamp(1.375rem, 2.2vw, 1.75rem); margin-top: 2.5rem; margin-bottom: 0.75rem;
     scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
+  /* Numbered policy points (Warranty page): numbering continues across sections via start={n}. */
+  .prose-chart ol.policy-list { list-style: decimal; padding-left: 1.6rem; margin-top: 0.75em; }
+  .prose-chart ol.policy-list > li { padding-left: 0.35rem; margin-top: 0.6em; }
+  .prose-chart ol.policy-list > li::before { content: none; }
+  .prose-chart ol.policy-list > li::marker { font-weight: 600; color: var(--color-ink); }
   .prose-chart h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; margin-top: 1.75rem; margin-bottom: 0.5rem; }
   .prose-chart a { color: var(--color-leaf); text-decoration: underline; }
   .prose-chart > :is(p, ul, ol, div, table) + :is(p, ul, ol, div, table) { margin-top: 1rem; }

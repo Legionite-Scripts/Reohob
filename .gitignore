@@ -45,3 +45,6 @@ next-env.d.ts
 
 # design-tool working files (never commit)
 /.impeccable/
+
+# unwatermarked source images (kept locally for re-watermarking)
+/.originals/

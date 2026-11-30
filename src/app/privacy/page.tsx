@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <h2>Who we are</h2>
       <p>
         {site.legalName}, {fullAddress()}, is the data controller for personal data collected through this website. Contact
-        us about privacy at <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+        us about privacy at <a href={`mailto:${site.contact.emails[2].email}`}>{site.contact.emails[2].email}</a>.
       </p>
 
       <h2>What we collect</h2>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
       <h2>Your rights</h2>
       <p>
         You can ask us for a copy of your data, to correct or delete it, to stop or limit how we use it, or to withdraw
-        consent. Email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>. If you&apos;re not satisfied with
+        consent. Email <a href={`mailto:${site.contact.emails[2].email}`}>{site.contact.emails[2].email}</a>. If you&apos;re not satisfied with
         our answer, you can complain to the Nigeria Data Protection Commission.
       </p>
     </LegalPage>

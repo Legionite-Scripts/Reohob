@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="f-top">
           <div className="f-brand">
             <Image src="/brand/logo-white.png" alt={`${site.name} Energy`} width={1391} height={423} sizes="140px" className="h-10 w-auto" />
-            <p>Engineering dependable energy, charging and technical solutions for homes, businesses and industries.</p>
+            <p>Engineering dependable energy, charging and technical power solutions for homes, businesses and industries.</p>
             <address>
               <strong>{site.legalName}</strong>
               {fullAddress()}
@@ -41,7 +41,6 @@ export default function Footer() {
               {serviceGroups.map((g) => (
                 <li key={g.id}><Link href={`/products-and-services#${g.id}`}>{g.title}</Link></li>
               ))}
-              <li><Link href="/products-and-services#financing">Payment plans</Link></li>
             </ul>
           </div>
 
@@ -54,7 +53,12 @@ export default function Footer() {
                   <small>{p.label}</small>
                 </li>
               ))}
-              <li><a href={`mailto:${contact.email}`} className="break-all">{contact.email}</a></li>
+              {contact.emails.map((e) => (
+                <li key={e.email}>
+                  <a href={`mailto:${e.email}`} className="break-all">{e.email}</a>
+                  <small>{e.label}</small>
+                </li>
+              ))}
               <li>
                 <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">
                   WhatsApp <span aria-hidden>&nbsp;↗</span>

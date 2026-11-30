@@ -44,8 +44,8 @@ export async function POST(req: Request) {
       {
         ok: false,
         error: notConfigured
-          ? `Our form isn't connected yet. Please email ${site.contact.email}.`
-          : `We couldn't send your enquiry just now. Please try again, or email ${site.contact.email}.`,
+          ? `Our form isn't connected yet. Please email ${site.contact.emails[1].email}.`
+          : `We couldn't send your enquiry just now. Please try again, or email ${site.contact.emails[1].email}.`,
       },
       { status: notConfigured ? 503 : 502 },
     );

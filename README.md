@@ -64,7 +64,7 @@ All variables are listed and explained in `.env.example`. Set them in Vercel und
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, social cards, Paystack return URL (`https://reohobenergy.com`) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Sending form emails through the reohobenergy.com mailbox |
-| `MAIL_FROM`, `MAIL_TO`, `MAIL_TO_PARTNERSHIPS`, `MAIL_TO_TRAINING` | Sender and recipient addresses (all default to info@reohobenergy.com) |
+| `MAIL_FROM`, `MAIL_TO`, `MAIL_TO_PARTNERSHIPS`, `MAIL_TO_TRAINING` | Sender and recipient addresses (all default to installation@reohobenergy.com) |
 | `PAYSTACK_SECRET_KEY` | Training payments. Use `sk_test_…` to test and `sk_live_…` to go live. It stays on the server and never reaches the browser. |
 | `NEXT_PUBLIC_SHOW_PLACEHOLDER_FLAGS` | Show or hide the "To confirm" and "Sample" tags |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` or `NEXT_PUBLIC_GA_ID` | Optional analytics. Google Analytics only loads after the visitor accepts the cookie notice; Plausible needs no notice. |
@@ -86,7 +86,7 @@ All variables are listed and explained in `.env.example`. Set them in Vercel und
 1. Push this folder to a Git repository and import it in Vercel. The framework is detected automatically.
 2. Add the environment variables above for **Production**. Use test keys for **Preview**. Preview deployments block search engines automatically.
 3. **Domains:** add `reohobenergy.com` and `www.reohobenergy.com`, then set the apex `reohobenergy.com` as primary so Vercel redirects `www` to it. The app also redirects `www` itself as a fallback (`next.config.ts`).
-4. **DNS (important):** change only the web records to the values Vercel shows: the apex A record (`76.76.21.21`) and a `www` CNAME (`cname.vercel-dns.com`). **Leave the MX records, the SPF/TXT records and the `mail` record exactly as they are**, so that `info@reohobenergy.com` keeps working on the current mail host.
+4. **DNS (important):** change only the web records to the values Vercel shows: the apex A record (`76.76.21.21`) and a `www` CNAME (`cname.vercel-dns.com`). **Leave the MX records, the SPF/TXT records and the `mail` record exactly as they are**, so that company email (`installation@`, `partnership@` and `support@reohobenergy.com`) keeps working on the current mail host.
 5. After launch, submit `https://reohobenergy.com/sitemap.xml` in Google Search Console.
 
 ### Redirect plan

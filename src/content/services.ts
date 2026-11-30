@@ -64,7 +64,6 @@ export const powerComponents = [
     specs: [
       ["Chemistries", "Lead-acid, carbon-lead and lithium-ion"],
       ["Capacity", "100 Ah, 150 Ah, 175 Ah, 200 Ah and 210 Ah"],
-      ["Voltage", "Mostly 12 V for lead-acid and carbon-lead"],
     ],
   },
 ] as const;

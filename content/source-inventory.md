@@ -212,7 +212,7 @@ Confirmation step: "Please confirm this details are correct and click proceed to
 - "www.reohob.com #LiveBetter #TheReohobSolarSolution" / "Get Started"
 
 → Products and Services › Financing section and the full Payment Plan content on the Terms page ("Payment plans" section): eligibility, documents (6-month statement; CAC documents for businesses), 1–12 months, 3% monthly flat (config `financing.monthlyFlatRate`), worked example. `[edited]`
-→ info@reohob.com, www.reohob.com `[dropped]` (dead domain) → info@reohobenergy.com.
+→ info@reohob.com, www.reohob.com `[dropped]` (dead domain) → now installation@, partnership@ and support@reohobenergy.com (client, Nov 2026).
 → "#LiveBetter" kept as an optional brand line in config (unused by default).
 
 ## 11. Get a Quote — `/get-quote`
@@ -237,7 +237,7 @@ Confirmation step: "Please confirm this details are correct and click proceed to
 - H2 "Send Us a Message" / form titled "Request a Quote": Fax Only · Full Name · Phone · Email · Address · Additional Message · reCAPTCHA · Send message
 - Socials: instagram.com/reohob · twitter.com/reohob · facebook.com/Reohob.Ltd · linkedin.com/company/reohob-nigeria-limited
 
-→ Contact Us page and footer: address kept verbatim; phones → config (main +234 803 807 9483; second line +234 818 598 2675 relabelled "Sales line" — **TODO confirm label**, old label "Shop Number"); email → info@reohobenergy.com. Socials kept. `[edited]`
+→ Contact Us page and footer: address kept verbatim; phones → config (main +234 803 807 9483; second line +234 818 598 2675 relabelled "Sales line" — **TODO confirm label**, old label "Shop Number"); email → installation@, partnership@ and support@reohobenergy.com (client, Nov 2026). Socials kept. `[edited]`
 → Working hours → **TODO** (not on old site). WhatsApp number → **TODO confirm** (defaults to main line). Map → embed of the address.
 
 ## 13. Terms — `/terms`

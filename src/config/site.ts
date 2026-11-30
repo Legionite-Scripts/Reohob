@@ -20,7 +20,7 @@ export const site = {
   /** Legal name. TODO: confirm the registered name (old site used Reohob Limited, Reohob Ltd, Reohob Nigeria Limited and Reohob Group). */
   legalName: "Reohob Limited",
   /** TODO: confirm CAC RC number */
-  rcNumber: { value: "", confirmed: false, note: "CAC registration number" } as Placeholder<string>,
+  rcNumber: { value: "102216", confirmed: true, note: "CAC registration number (warranty policy document)" } as Placeholder<string>,
 
   url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://reohobenergy.com",
 
@@ -37,7 +37,8 @@ export const site = {
   yearsInBusiness: { value: "Over a decade", confirmed: true } as Placeholder<string>,
 
   contact: {
-    email: "info@reohobenergy.com",
+    /** General enquiries (installation inbox). */
+    email: "installation@reohobenergy.com",
     /** Department addresses shown on the contact page (installation first: it is the main enquiry address there). */
     emails: [
       { label: "Installation", email: "installation@reohobenergy.com" },
@@ -52,10 +53,10 @@ export const site = {
         confirmed: true,
       },
       {
-        // Label as on the old contact page ("Shop Number").
-        label: "Shop number",
-        display: "+234 818 598 2675",
-        tel: "+2348185982675",
+        // Customer support line, from the warranty policy document.
+        label: "Customer support",
+        display: "+234 817 943 5533",
+        tel: "+2348179435533",
         confirmed: true,
       },
     ],
@@ -100,44 +101,9 @@ export const site = {
   /** Trust strip on Home. Only facts stated on the old site. */
   trust: [{ value: "Over a decade", label: "in business", confirmed: true }],
 
-  /** Warranty terms exactly as stated on the old site (Solar, Inverters, Batteries and Warranty pages). */
-  warranty: [
-    { item: "Solar panels", term: "25 years", covers: "Guaranty on the solar panels", confirmed: true },
-    { item: "Inverters", term: "1 year", covers: "Warranty on the inverter", confirmed: true },
-    {
-      item: "Batteries",
-      term: "12 months (1 year) to 60 months (5 years)",
-      covers: "Depending on the battery's specifications",
-      confirmed: true,
-    },
-    {
-      item: "Complete installations",
-      term: "1 year",
-      covers: "Complete installations by Reohob: inverter system packages and solar-inverter system packages",
-      confirmed: true,
-    },
-  ],
-
-  /** Call-up charge fee (old Terms page): minimum ₦15,000, depending on location and nature of request. */
-  callOutFee: { value: 15000, confirmed: true } as Placeholder<number>,
-  /** Physical site inspection before a quotation (old Warranty page): minimum ₦20,000, depending on location and distance. */
-  inspectionFee: { value: 20000, confirmed: true } as Placeholder<number>,
-  /** Optional check-up within the warranty period (old Warranty page). */
-  checkupFee: { value: 30000, confirmed: true } as Placeholder<number>,
-
   installation: {
     lagosHours: "24 to 48 hours",
     firstChargeHours: { min: 12, max: 24 },
-  },
-
-  financing: {
-    /** 3% per month, flat, on the system price */
-    monthlyFlatRate: 0.03,
-    minMonths: 1,
-    maxMonths: 12,
-    statementMonths: 6,
-    exampleSystemPrice: 2_000_000,
-    exampleMonths: 12,
   },
 
   /** Feature flags for content that is not yet confirmed. */
@@ -198,14 +164,6 @@ export const fullAddress = () => {
   const a = site.contact.address;
   return `${a.street}, ${a.city}, ${a.country}`;
 };
-
-/** Financing maths: flat rate on the full price, spread evenly. */
-export function financePlan(price: number, months: number) {
-  const { monthlyFlatRate } = site.financing;
-  const interest = price * monthlyFlatRate * months;
-  const total = price + interest;
-  return { interest, total, monthly: total / months, ratePct: monthlyFlatRate * 100 * months };
-}
 
 export const nav = [
   { href: "/", label: "Home" },

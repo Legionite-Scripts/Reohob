@@ -3,7 +3,6 @@ import Link from "next/link";
 import "./home.css";
 import HomeEffects from "@/components/home/HomeEffects";
 import SolarDayDemo from "@/components/home/SolarDayDemo";
-import PaymentEstimate from "@/components/home/PaymentEstimate";
 import HomeQuoteForm from "@/components/home/HomeQuoteForm";
 import { naira, site, whatsappHref } from "@/config/site";
 import { trainingPackages } from "@/config/training";
@@ -272,25 +271,6 @@ export default function HomePage() {
               START YOUR PROJECT <span aria-hidden>↗</span>
             </a>
           </div>
-        </div>
-      </section>
-
-      {/* ── Payment plans ── */}
-      <section className="section payment" id="payment" aria-labelledby="payment-title">
-        <div className="wrap payment-layout">
-          <div className="payment-copy reveal">
-            <p className="eyebrow">Making power accessible</p>
-            <h2 id="payment-title">A better way to plan your power investment.</h2>
-            <p>
-              A reliable power system is an investment in your comfort and productivity. Eligible salary earners,
-              business owners and companies can spread the cost of a system over {site.financing.minMonths}–
-              {site.financing.maxMonths} months, subject to verification.
-            </p>
-            <Link className="text-link" href="/products-and-services#financing">
-              Understand our payment plans <span aria-hidden>↗</span>
-            </Link>
-          </div>
-          <PaymentEstimate />
         </div>
       </section>
 

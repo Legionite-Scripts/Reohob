@@ -1,114 +1,121 @@
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import { naira, site } from "@/config/site";
+import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Warranty",
+  title: "Warranty and customer care",
   description:
-    "Warranty terms for Reohob solar panels, inverters, batteries and installation workmanship: what is covered, for how long, what is excluded, and how to make a claim.",
+    "Reohob warranty policies and customer care support: product and installation warranty, call-up charges, installation procedures, consultations and value-added services.",
   path: "/warranty",
 });
 
+/** Reohob's "Warranty policies and customer care support information" document, as supplied by the client (Nov 2026). */
 export default function WarrantyPage() {
-  const fee = site.callOutFee;
   return (
     <LegalPage
-      title="Warranty"
-      updated="18 November 2026"
+      title="Warranty and customer care"
+      updated="30 November 2026"
       summary={
         <ul>
-          <li>Every warranty runs from the date of purchase or installation, not the calendar year.</li>
-          <li>Terms differ by product. The table below shows each one; your invoice states the exact term for your equipment.</li>
-          <li>Fire or electrical burn damage, overloads, power surges, and removal or repair by anyone else without telling us are not covered.</li>
-          <li>To claim, contact us. A call-out fee applies to site visits, and you arrange transport of equipment to our repair centre.</li>
+          <li>The standard warranty on all products is one calendar year, except where the invoice clearly states otherwise.</li>
+          <li>Complete installations by Reohob have a 1 year warranty.</li>
+          <li>Repairs and replacement are free during the warranty period; a call-up charge applies to site visits.</li>
+          <li>Online and phone consultations are free.</li>
         </ul>
       }
     >
-      <h2>What is covered, and for how long</h2>
-      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="region" aria-label="Warranty terms table (scrolls sideways)" tabIndex={0}>
-        <table className="w-full min-w-[34rem] border-collapse text-left">
-          <caption className="sr-only">Warranty terms by product</caption>
-          <thead>
-            <tr className="border-b-2 border-ink">
-              <th scope="col" className="chart-label py-2 pr-4 text-ink-2">Item</th>
-              <th scope="col" className="chart-label py-2 pr-4 text-ink-2">Term</th>
-              <th scope="col" className="chart-label py-2 text-ink-2">Covers</th>
-            </tr>
-          </thead>
-          <tbody>
-            {site.warranty.map((w) => (
-              <tr key={w.item} className="border-b border-grid align-top">
-                <th scope="row" className="py-3 pr-4 font-semibold">{w.item}</th>
-                <td className="py-3 pr-4 font-semibold whitespace-nowrap">
-                  {w.term}
-                </td>
-                <td className="py-3 text-ink-2">{w.covers}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <p>Highly Esteemed Customer,</p>
       <p>
-        Product warranties are the manufacturer&apos;s; we handle the claim for you. The workmanship warranty covers
-        complete systems installed by us (inverter packages and solar-inverter packages). Where an installation includes
-        equipment from another supplier, we agree the warranty with you in writing before work starts.
+        This is to appreciate you for your patronage. Kindly read the details on our warranty and customer support
+        policies.
       </p>
 
-      <h2>What is not covered</h2>
-      <ul>
-        <li>Fire or electrical burn damage, overloads and power surges.</li>
-        <li>Systems moved, uninstalled or repaired by anyone other than us without telling us first.</li>
-        <li>Batteries that were not given their first full charge before use (see &ldquo;Looking after your system&rdquo;).</li>
-      </ul>
-      <p>
-        Where a fault is covered, we repair or replace the faulty part free of charge. Where it is not, we tell you the
-        cost before doing any work.
-      </p>
-      <p>
-        Only one warranty claim is available during the warranty period.
-      </p>
-
-      <h2 id="call-out">Call-out fee</h2>
-      <p>
-        A call-out fee of {naira(fee.value)} (minimum, depending on location and the nature of the request)
-        applies when you ask our engineers to:
-      </p>
-      <ul>
-        <li>visit a site after an installation has been completed and signed off as working;</li>
-        <li>inspect an existing installation or a new installation;</li>
-        <li>carry out a repair.</li>
-      </ul>
-      <p>
-        A physical site inspection before we give a quotation carries a call-up charge of at least{" "}
-        {naira(site.inspectionFee.value)}, depending on location and distance.
-      </p>
-      <p>
-        The fee covers the visit and troubleshooting of problems that don&apos;t need major repair. Parts and repair work
-        outside warranty are charged separately, and we quote them first. Pay the fee to the company account, never to an
-        engineer in person. During the warranty period you also cover the cost of transporting equipment between your site
-        and our office or repair centre.
-      </p>
-
-      <h2>Looking after your system</h2>
-      <ul>
+      <h2 id="warranty">Warranty</h2>
+      <ol className="policy-list" start={1}>
         <li>
-          After installation, charge the batteries for at least {site.installation.firstChargeHours.min} hours (up to{" "}
-          {site.installation.firstChargeHours.max}) before using the system.
+          The standard warranty on all products is one calendar year. For example: January 1st to December 31st, and
+          it&apos;s called manufacturer warranty (except clearly stated on the invoice).
         </li>
-        <li>Don&apos;t move, open or rewire the system yourself. Call us.</li>
         <li>
-          Optional check-up: you can book one check-up of your batteries, inverter or panels during the warranty period for{" "}
-          {naira(site.checkupFee.value)}. We schedule it
-          for the 6th or 10th month after purchase.
+          Complete installations by Reohob have 1 year warranty (this applies to both Inverter System packages and
+          Solar–Inverter System packages), and on an occasion of a different warranty based on product, the new
+          warranty will be stated at the top right of the invoice.
         </li>
-      </ul>
+        <li>For installations that include other products from other suppliers or companies, our warranty is flexible.</li>
+        <li>
+          Uninstallation and repair of inverter or solar systems purchased from us without informing us will have the
+          warranty cancelled.
+        </li>
+      </ol>
 
-      <h2>How to make a claim</h2>
+      <h2 id="call-out">Call up charge</h2>
+      <ol className="policy-list" start={5}>
+        <li>
+          Call Up Charge Fee is a standard fee to be paid for every single time an engineer is requested to visit site
+          one month after installation has been completed and certified satisfactory by the customer.
+        </li>
+        <li>
+          Call Up Charge only covers site visit to troubleshoot and solve problems that do not need major repairs. If the
+          inverter is damaged and needs replacement of parts and repairs, a separate fee will be charged for that purpose
+          (when the 1-year warranty period expires).
+        </li>
+        <li>
+          Whenever a warranty is invoked in the first year, transportation of products from the client&apos;s base to the
+          company office or repair centre is to be covered by the client, and the call up charge is to be paid.
+        </li>
+        <li>Repairs and replacement are done for free during the warranty period.</li>
+        <li>Only one warranty is available during the one calendar year of the warranty period.</li>
+      </ol>
+
+      <h2 id="installation">Installation procedures</h2>
+      <ol className="policy-list" start={10}>
+        <li>
+          All installations are done within 24–48 hours after payment is confirmed by the accounting department. In a
+          case of any further delay due to the number of pending installations, or customer choice to use our importing
+          process, information will be communicated to the customer accordingly.
+        </li>
+        <li>
+          After installation is completed, the batteries are to be charged for a minimum of 12 hours before use (they can
+          be charged up to 24 hours).
+        </li>
+        <li>
+          Payments made and confirmed by the accounting team are not refundable; items and products paid for are to be
+          supplied and installed accordingly.
+        </li>
+      </ol>
+
+      <h2 id="consultations">Consultations</h2>
+      <ol className="policy-list" start={13}>
+        <li>
+          Online and phone consultations are free (email: <a href="mailto:info@reohob.com">info@reohob.com</a> or
+          mobile: <a href="tel:+2348179435533">08179435533</a> or <a href="tel:+2348038079483">08038079483</a>).
+        </li>
+        <li>
+          Requesting for a physical site inspection before a quotation is given will attract the call up charge, which is
+          dependent on location, distance and job required.
+        </li>
+      </ol>
+
+      <h2 id="value-added">Value added service</h2>
+      <ol className="policy-list" start={15}>
+        <li>
+          A customer can request 1 check-up for their battery system, inverter system or solar panels within the warranty
+          period at an extra fee depending on the capacity installed. The first check-up will be slated for the 6th or
+          10th month after purchase.
+        </li>
+        <li>For projects above 20 kVA, the customer should sign an SLA with us for maintenance and servicing when the project is done.</li>
+      </ol>
+
+      <h2 id="support">Customer support</h2>
       <p>
-        Call {site.contact.phones[0].display}, email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> or{" "}
-        <Link href="/contact">use our contact form</Link>. Have your invoice or receipt ready. Phone and online
-        consultations are free.
+        RC: 102216
+        <br />
+        Customer support: <a href="tel:+2348179435533">08179435533</a>
+        <br />
+        Email: <a href="mailto:installation@reohobenergy.com">installation@reohobenergy.com</a>
+        <br />
+        Or <Link href="/contact">use our contact form</Link>.
       </p>
     </LegalPage>
   );

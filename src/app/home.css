@@ -140,26 +140,8 @@
 .hv .deliver { font: 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); border-top: 1px solid var(--line); padding-top: 15px; margin-top: 28px; line-height: 1.7; }
 .hv .process-cta { margin-top: 45px; }
 
-/* payment */
-.hv .payment { background: var(--stone); }
-.hv .payment-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; align-items: center; }
-.hv .payment-copy h2 { font-size: clamp(38px, 5vw, 66px); letter-spacing: -0.075em; line-height: 1.02; font-weight: 600; margin: 18px 0 22px; }
-.hv .payment-copy p { font-size: 15px; color: var(--muted); line-height: 1.85; max-width: 470px; }
-.hv .payment-copy .text-link { margin-top: 25px; }
-.hv .payment-box { background: var(--paper); padding: 34px; max-width: 540px; margin-left: auto; width: 100%; }
-.hv .calc-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
-.hv .calc-head strong { font-size: 15px; }
-.hv .calc-head span { font: 11px var(--mono); color: var(--muted); }
-.hv .field-label { display: flex; justify-content: space-between; gap: 12px; font: 11px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 22px 0 10px; }
-.hv .field-label strong { color: var(--ink); font-size: 14px; letter-spacing: 0; }
-.hv .payment-box input[type="range"] { width: 100%; accent-color: var(--green); height: 44px; margin: -8px 0; }
-.hv .calc-result { margin-top: 26px; padding: 22px; background: var(--green); color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.hv .calc-result small { display: block; font: 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); margin-bottom: 8px; }
-.hv .calc-result strong { font-size: 24px; letter-spacing: -0.05em; }
-.hv .calc-note { font-size: 12px; line-height: 1.7; color: var(--muted); margin-top: 16px; }
-
 /* training */
-.hv .training { background: var(--paper); }
+.hv .training { background: var(--stone); }
 .hv .training-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; align-items: stretch; }
 .hv .training-photo { min-height: 550px; position: relative; background: #b7b7a6; overflow: hidden; }
 .hv .training-photo img { object-fit: cover; }
@@ -259,8 +241,6 @@
   .hv .service-row { min-height: 150px; }
   .hv .solar-layout { grid-template-columns: 1fr; gap: 40px; }
   .hv .process-line { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-  .hv .payment-layout { grid-template-columns: 1fr; gap: 35px; }
-  .hv .payment-box { margin: 0; max-width: none; }
   .hv .training-layout { grid-template-columns: 1fr; gap: 35px; }
   .hv .training-photo { min-height: 440px; }
   .hv .partner-layout { grid-template-columns: 1fr; gap: 20px; }
@@ -289,9 +269,6 @@
   .hv .process-step { padding: 22px 0 0 0; }
   .hv .process-step h3 { margin: 14px 0 8px; }
   .hv .deliver { margin-top: 16px; }
-  .hv .payment-box { padding: 22px; }
-  .hv .calc-result { padding: 17px; gap: 12px; }
-  .hv .calc-result strong { font-size: 19px; }
   .hv .training-photo { min-height: 340px; }
   .hv .training-copy h2 { font-size: 42px; }
   .hv .quote { padding: 78px 0; }

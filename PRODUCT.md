@@ -46,7 +46,7 @@ A Lagos engineering contractor that designs and installs complete solar, inverte
 
 - Company name in copy: **Reohob Limited** (brief).
 - Keep the existing logo exactly as it is (black wordmark with gold sun mark; white version for dark grounds). Palette around it is free (confirmed).
-- Contact email: info@reohobenergy.com. Never link to reohob.com.
+- Contact emails: installation@reohobenergy.com (general and quotes), partnership@reohobenergy.com, support@reohobenergy.com. Never link to reohob.com.
 - British English, clear and specific, for a Nigerian audience. No "top quality", "innovative", or similar filler.
 - Motto from the Initiative: "Clean, affordable energy for Africa".
 

@@ -63,7 +63,7 @@ export async function POST(req: Request) {
       ["Amount paid", naira(v.amountKobo / 100)],
       ["Payment reference", v.reference],
       ["What happens next", "Our training team will contact you with dates and joining instructions."],
-      ["Questions", `${site.contact.email} · ${site.contact.phones[0].display}`],
+      ["Questions", `${site.contact.emails[2].email} · ${site.contact.phones[0].display}`],
     ]);
     await sendMail({ subject: `Training registration confirmed: ${pkg.short}`, ...trainee, to: v.email });
   } catch (err) {

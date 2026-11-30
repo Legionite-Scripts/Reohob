@@ -122,7 +122,7 @@ export default function ContactForm() {
   const extra = extras[service] ?? {};
 
   // After hydration: restore an unfinished draft, then apply prefill links like
-  // /contact?service=epc or ?service=solar&tier=home&plan=yes on top of it.
+  // /contact?service=epc or ?service=solar&tier=home on top of it.
   useEffect(() => {
     startedAt.current = Date.now();
     let draft: { service?: string; fields?: Partial<Fields>; extras?: Record<string, Record<string, unknown>> } = {};
@@ -135,7 +135,6 @@ export default function ContactForm() {
     const fromUrl = getService(q.get("service") ?? "");
     const chosen = fromUrl?.id ?? (draft.service && getService(draft.service) ? draft.service : "");
     const nextExtras = { ...(draft.extras ?? {}) };
-    if (q.get("plan") === "yes") nextExtras.solar = { ...(nextExtras.solar ?? {}), paymentPlan: "Yes" };
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only state (URL, sessionStorage) read once after hydration
     setService(chosen);
     setTierId(q.get("tier"));

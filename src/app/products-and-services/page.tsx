@@ -4,9 +4,8 @@ import { ArrowRight } from "lucide-react";
 import SectionNav from "@/components/SectionNav";
 import SizingTiers from "@/components/SizingTiers";
 import SystemDiagram from "@/components/SystemDiagram";
-import FinanceCalculator from "@/components/FinanceCalculator";
 import { ButtonLink, CloseBand, PageHeader, Photo, WhatsAppButton, buttonClass } from "@/components/ui";
-import { financePlan, naira, site } from "@/config/site";
+import { site } from "@/config/site";
 import {
   engineeringServices,
   evOfferings,
@@ -20,7 +19,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Products and services",
   description:
-    "Solar panels, inverters and batteries designed as one system (1–100 kVA), EV charger installation, security screening equipment, EPC, owner's engineer, OEM and project management services, and payment plans over 12 months.",
+    "Solar panels, inverters and batteries designed as one system (1–100 kVA), EV charger installation, security screening equipment, EPC, owner's engineer, OEM and project management services.",
   path: "/products-and-services",
 });
 
@@ -29,7 +28,6 @@ const sections = [
   { id: "ev-charging", label: "EV charging" },
   { id: "security-screening", label: "Security screening" },
   { id: "engineering-services", label: "Engineering services" },
-  { id: "financing", label: "Payment plans" },
 ];
 
 /** A photograph for each part of a power system. */
@@ -42,7 +40,6 @@ const componentPhotos: Record<string, (typeof photos)[keyof typeof photos]> = {
 const showRapiscan = site.flags.RAPISCAN_PARTNERSHIP_CONFIRMED || site.flags.SHOW_UNCONFIRMED_RAPISCAN;
 
 export default function ProductsPage() {
-  const { financing } = site;
   return (
     <>
       <PageHeader
@@ -250,71 +247,6 @@ export default function ProductsPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* ── e. Payment plans ── */}
-          <section id="financing" aria-labelledby="fin-title" className="scroll-mt-32 py-14 sm:py-20">
-            <h2 id="fin-title" className="h-chapter">Payment plans</h2>
-            <div className="mt-8 grid gap-10 *:min-w-0 lg:grid-cols-[1fr_1.1fr]">
-              <div>
-                <p className="text-lg text-ink-2">
-                  Spread the cost of an inverter or solar system over {financing.minMonths} to {financing.maxMonths} months.
-                  Plans are open to salary earners, business owners and companies, subject to verification.
-                </p>
-                <dl className="mt-6 border-t border-grid">
-                  {[
-                    ["Rate", `${financing.monthlyFlatRate * 100}% a month, flat, on the system price (${financing.monthlyFlatRate * 100 * 12}% over 12 months)`],
-                    ["Term", `${financing.minMonths} to ${financing.maxMonths} months`],
-                    ["Salary earners", `Bank statements for at least the last ${financing.statementMonths} months`],
-                    ["Businesses", `Bank statements for at least ${financing.statementMonths} months, plus CAC registration documents`],
-                    ["After approval", "We set up your repayment plan, then supply and install the system"],
-                  ].map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] gap-3 border-b border-grid py-3">
-                      <dt className="chart-label pt-0.5 text-ink-3">{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-4 text-sm text-ink-3">
-                  &ldquo;Flat&rdquo; means interest is charged on the full price for every month of the plan, not on the
-                  reducing balance. Full terms are in our <Link href="/terms#payment-plans" className="underline">terms and conditions</Link>.
-                </p>
-                <div className="mt-8 overflow-x-auto" role="region" aria-label="Worked example table" tabIndex={0}>
-                <table className="w-full min-w-[20rem] border-collapse text-left">
-                  <caption className="chart-label pb-2 text-left text-ink-3">
-                    Worked example: {naira(financing.exampleSystemPrice)} system
-                  </caption>
-                  <thead>
-                    <tr className="border-b-2 border-ink">
-                      <th scope="col" className="py-2 text-sm font-semibold">Months</th>
-                      <th scope="col" className="py-2 text-right text-sm font-semibold">Interest</th>
-                      <th scope="col" className="py-2 text-right text-sm font-semibold">Total</th>
-                      <th scope="col" className="py-2 text-right text-sm font-semibold">Per month</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[3, 6, 12].map((m) => {
-                      const p = financePlan(financing.exampleSystemPrice, m);
-                      return (
-                        <tr key={m} className="border-b border-grid">
-                          <th scope="row" className="py-2.5 text-left font-semibold">{m}</th>
-                          <td className="py-2.5 text-right">{naira(p.interest)}</td>
-                          <td className="py-2.5 text-right">{naira(p.total)}</td>
-                          <td className="py-2.5 text-right font-semibold">{naira(Math.round(p.monthly))}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-                </div>
-              </div>
-              <div>
-                <FinanceCalculator />
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/contact?service=solar&plan=yes" className={buttonClass("primary")}>Apply for a payment plan</Link>
-                </div>
               </div>
             </div>
           </section>

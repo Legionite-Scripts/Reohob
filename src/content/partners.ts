@@ -38,7 +38,7 @@ export const partnershipTypes = [
     id: "finance",
     name: "Finance and development partners",
     detail:
-      "Fund solar for homes, businesses and rural communities through our payment plans and the Reohob Initiative.",
+      "Fund solar for homes, businesses and rural communities through the Reohob Initiative.",
   },
   {
     id: "installers",

@@ -31,7 +31,6 @@ export const contactServices: ServiceOption[] = [
       { name: "acs", label: "Air conditioners", type: "number", min: 0, max: 500 },
       { name: "freezers", label: "Fridges and freezers", type: "number", min: 0, max: 500 },
       { name: "pumps", label: "Water pumps", type: "number", min: 0, max: 50 },
-      { name: "paymentPlan", label: "Interested in a payment plan?", type: "select", options: ["No", "Yes", "Maybe"] },
     ],
   },
   {
