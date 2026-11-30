@@ -3,6 +3,13 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { showPlaceholderFlags, site, whatsappHref } from "@/config/site";
+import { photoBlur } from "@/content/photo-blur";
+
+/** Blurred preview while a photo loads, so a section never shows an empty box. */
+export function blurProps(src: string) {
+  const blurDataURL = photoBlur[src];
+  return blurDataURL ? ({ placeholder: "blur", blurDataURL } as const) : {};
+}
 
 type Variant = "primary" | "sun" | "outline" | "night-outline" | "ghost";
 
@@ -159,6 +166,7 @@ export function PhotoHero({
     <Tag className="on-night relative isolate overflow-hidden bg-night text-white" aria-labelledby={labelledBy}>
       <Image
         src={photo.src}
+        {...blurProps(photo.src)}
         alt={photo.alt}
         fill
         priority
@@ -254,6 +262,8 @@ export function Photo({
         <div className={`relative overflow-hidden bg-chart ${ratio}`}>
           <Image
             src={photo.src}
+            {...blurProps(photo.src)}
+        {...blurProps(photo.src)}
             alt={photo.alt}
             fill
             sizes={sizes}

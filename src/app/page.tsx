@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import "./home.css";
-import HomeEffects from "@/components/home/HomeEffects";
 import SolarDayDemo from "@/components/home/SolarDayDemo";
 import HomeQuoteForm from "@/components/home/HomeQuoteForm";
 import { naira, site, whatsappHref } from "@/config/site";
+import { blurProps } from "@/components/ui";
 import { trainingPackages } from "@/config/training";
 import { partners } from "@/content/partners";
 import { photos } from "@/content/photos";
@@ -64,7 +64,6 @@ export default function HomePage() {
 
   return (
     <div className="hv">
-      <HomeEffects />
 
       {/* ── Hero ── */}
       <section className="hero" aria-labelledby="hero-title">
@@ -72,6 +71,7 @@ export default function HomePage() {
           className="hero-photo"
           style={{ objectPosition: photos.engineerCabling.focus }}
           src={photos.engineerCabling.src}
+          {...blurProps(photos.engineerCabling.src)}
           alt={photos.engineerCabling.alt}
           fill
           priority
@@ -122,7 +122,7 @@ export default function HomePage() {
         <div className="intro-media">
           <p className="intro-mark">01 / THE REOHOB APPROACH</p>
           <div className="intro-photo">
-            <Image src={photos.fieldEngineer.src} alt={photos.fieldEngineer.alt} fill sizes="(min-width: 800px) 460px, 100vw" style={{ objectPosition: photos.fieldEngineer.focus }} />
+            <Image src={photos.fieldEngineer.src} {...blurProps(photos.fieldEngineer.src)} alt={photos.fieldEngineer.alt} fill sizes="(min-width: 800px) 460px, 100vw" style={{ objectPosition: photos.fieldEngineer.focus }} />
           </div>
         </div>
         <div>
@@ -157,7 +157,7 @@ export default function HomePage() {
           </div>
           <div className="service-grid">
             <Link className="service-feature reveal" href="/products-and-services#power-systems">
-              <Image className="feature-img" src={photos.roofSky.src} alt="" fill sizes="(min-width: 800px) 55vw, 100vw" />
+              <Image className="feature-img" src={photos.roofSky.src} {...blurProps(photos.roofSky.src)} alt="" fill sizes="(min-width: 800px) 55vw, 100vw" />
               <span className="service-number">01 / ENERGY SYSTEMS</span>
               <div>
                 <h3>Solar, inverter &amp; battery systems.</h3>
@@ -278,7 +278,7 @@ export default function HomePage() {
       <section className="section training" id="training" aria-labelledby="training-title">
         <div className="wrap training-layout">
           <div className="training-photo reveal">
-            <Image src={photos.trainingHandsOn.src} alt={photos.trainingHandsOn.alt} fill sizes="(min-width: 800px) 45vw, 100vw" style={{ objectPosition: photos.trainingHandsOn.focus }} />
+            <Image src={photos.trainingHandsOn.src} {...blurProps(photos.trainingHandsOn.src)} alt={photos.trainingHandsOn.alt} fill sizes="(min-width: 800px) 45vw, 100vw" style={{ objectPosition: photos.trainingHandsOn.focus }} />
             <p className="photo-caption">Learn by understanding the work</p>
           </div>
           <div className="training-copy reveal delay-1">

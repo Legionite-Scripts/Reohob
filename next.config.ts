@@ -34,7 +34,8 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF took 2–5 s to generate per image on first request, which left sections empty.
+    formats: ["image/webp"],
   },
   async redirects() {
     return [

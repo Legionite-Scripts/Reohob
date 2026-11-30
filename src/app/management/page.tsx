@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Download } from "lucide-react";
-import { PageHeader, Photo, buttonClass } from "@/components/ui";
+import { PageHeader, Photo, blurProps, buttonClass } from "@/components/ui";
 import { photos } from "@/content/photos";
 import { site } from "@/config/site";
 import { people } from "@/content/people";
@@ -75,7 +75,7 @@ export default function ManagementPage() {
         <div className="mt-8 grid gap-10">
           {leaders.map((p) => (
             <article key={p.name} className="grid gap-6 border-t-2 border-ink pt-8 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
-              <Image src={p.photo} alt={`Portrait of ${p.name}`} width={320} height={320} className="size-44 border border-ink bg-chart object-cover lg:size-52" />
+              <Image src={p.photo} {...blurProps(p.photo)} alt={`Portrait of ${p.name}`} width={320} height={320} className="size-44 border border-ink bg-chart object-cover lg:size-52" />
               <div>
                 <h3 className="h-section text-3xl">{p.name}</h3>
                 <p className="mt-1 text-lg font-semibold text-ink-2">{p.role}{p.affiliation ? `, ${p.affiliation}` : ""}</p>
@@ -89,7 +89,7 @@ export default function ManagementPage() {
         <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {board.map((p) => (
             <li key={p.name} className="border-t-2 border-ink pt-6">
-              <Image src={p.photo} alt={`Portrait of ${p.name}`} width={320} height={320} className="size-32 border border-ink bg-chart object-cover" />
+              <Image src={p.photo} {...blurProps(p.photo)} alt={`Portrait of ${p.name}`} width={320} height={320} className="size-32 border border-ink bg-chart object-cover" />
               <h3 className="h-block mt-5 text-xl">{p.name}</h3>
               <p className="mt-1 text-ink-2">{p.affiliation}</p>
               {p.bioConfirmed ? <p className="mt-3 text-ink-2">{p.bio}</p> : null}
